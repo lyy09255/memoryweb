@@ -1,0 +1,2387 @@
+:root {
+  --bg: #fbfbfb;
+  --text: #111111;
+  --muted: #444444;
+  --image-opacity: 0.14;
+  --page-padding-x: clamp(1.5rem, 4vw, 8.75rem);
+  --page-padding-top: clamp(1.25rem, 2.5vw, 1.875rem);
+  --page-padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  --content-max: 75rem;
+  --nav-font: "HYQiHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body-font: "HYQiHei", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  padding: var(--page-padding-top) var(--page-padding-x) var(--page-padding-bottom);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar,
+.footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.nav-link,
+.enter-link {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.nav-link {
+  font-family: var(--nav-font);
+  font-size: 1.5rem;
+  line-height: 1.05;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.nav-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-link--compact {
+  align-self: flex-start;
+}
+
+.hero {
+  width: min(100%, var(--content-max));
+  margin: clamp(4.5rem, 9vw, 11rem) auto clamp(2.75rem, 7vw, 7rem);
+  min-height: clamp(17rem, 31vw, 29rem);
+  display: grid;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(2.75rem, 5vw, 5rem);
+  row-gap: 2rem;
+  position: relative;
+}
+
+.hero-copy {
+  max-width: 29rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 0.92;
+  position: relative;
+  z-index: 1;
+  margin-top: 2.15rem;
+  margin-left: 3.2rem;
+}
+
+.hero-copy p {
+  margin: 0 0 0.95rem;
+  white-space: nowrap;
+}
+
+.hero-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  min-height: clamp(17rem, 31vw, 29rem);
+  pointer-events: none;
+}
+
+.hero-stage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: min(53rem, calc(100vw - (2 * var(--page-padding-x))));
+  aspect-ratio: 950 / 534;
+  pointer-events: auto;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(251, 251, 251, 0.78), rgba(251, 251, 251, 0.78)),
+    url("./images/homebg.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.98;
+}
+
+.enter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.enter-cn {
+  font-family: var(--nav-font);
+}
+
+.enter-en {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.footer {
+  margin-top: auto;
+  color: var(--muted);
+  font-family: var(--nav-font);
+  font-size: 0.98rem;
+  line-height: 1;
+  justify-content: flex-start;
+  gap: clamp(1rem, 2vw, 2rem);
+  padding-top: 0.5rem;
+}
+
+.footer-tagline {
+  white-space: nowrap;
+}
+
+.archive-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  --overlay-left: 0px;
+}
+
+.archive-overlay[hidden] {
+  display: none;
+}
+
+.archive-overlay__scrim {
+  position: absolute;
+  top: 7.8rem;
+  left: calc(-1 * var(--page-padding-x));
+  width: calc(100% + (2 * var(--page-padding-x)));
+  height: calc(100% - 7.8rem);
+  background: rgba(251, 251, 251, 0.7);
+  pointer-events: auto;
+}
+
+.archive-overlay__panel {
+  position: absolute;
+  top: 8.55rem;
+  left: var(--overlay-left);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+  width: 11.25rem;
+  pointer-events: auto;
+}
+
+.archive-overlay__item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--nav-font);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.page--archive {
+  background: #ffffff;
+}
+
+.archive-grid {
+  width: min(100%, 68rem);
+  margin: clamp(4rem, 7vw, 6.5rem) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(12rem, 1fr));
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  row-gap: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: start;
+  justify-items: center;
+}
+
+.archive-card {
+  color: var(--muted);
+  width: var(--card-width);
+}
+
+.archive-meta {
+  margin-bottom: 0.35rem;
+  text-align: right;
+  font-family: var(--nav-font);
+  font-size: 1.08rem;
+  line-height: 1;
+  width: 100%;
+}
+
+.archive-meta p {
+  margin: 0 0 0.25rem;
+}
+
+.archive-meta p:last-child {
+  margin-bottom: 0;
+}
+
+.archive-title {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  font-family: var(--nav-font);
+  font-size: 1.08rem;
+  line-height: 1.05;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.archive-image-link {
+  display: block;
+}
+
+.archive-image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.page--recall {
+  background: #fcfcfc;
+}
+
+.page--drag-recall {
+  background:
+    radial-gradient(circle at top, rgba(249, 246, 255, 0.92), rgba(255, 255, 255, 0.97) 26%, #f6f6f1 100%);
+}
+
+.page--wuhan-figma,
+.page--mh-figma,
+.page--wuhan-origin {
+  background: #000000;
+  color: #ffffff;
+}
+
+.page--wuhan-figma .nav-link,
+.page--wuhan-figma .archive-overlay__item,
+.page--wuhan-origin .nav-link,
+.page--wuhan-origin .archive-overlay__item,
+.page--mh-figma .nav-link,
+.page--mh-figma .archive-overlay__item {
+  color: #ffffff;
+}
+
+.page--wuhan-figma .archive-overlay__scrim,
+.page--wuhan-origin .archive-overlay__scrim,
+.page--mh-figma .archive-overlay__scrim {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.page--puzzle {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.92), rgba(242, 242, 242, 0.96) 34%, #d8d8d8 100%);
+  overflow: hidden;
+}
+
+.puzzle-layout {
+  width: min(100%, 84rem);
+  margin: clamp(2.75rem, 6vw, 5rem) auto 0;
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.puzzle-sidebar {
+  color: #2b2b2b;
+  padding-top: 0.75rem;
+}
+
+.puzzle-kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--nav-font);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.puzzle-title {
+  margin: 0 0 1rem;
+  font-family: var(--nav-font);
+  font-size: clamp(1.85rem, 2.8vw, 2.8rem);
+  line-height: 1;
+}
+
+.puzzle-copy {
+  margin: 0 0 0.9rem;
+  max-width: 16rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.puzzle-copy--muted {
+  color: rgba(17, 17, 17, 0.7);
+}
+
+.puzzle-reset {
+  margin-top: 1.2rem;
+  padding: 0.25rem 0 0.15rem;
+  border: 0;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.7);
+  background: transparent;
+  color: #111111;
+  font-family: var(--nav-font);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.puzzle-stage {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.puzzle-board {
+  position: relative;
+  width: min(100%, calc(var(--board-width) + 6rem));
+  min-height: calc(var(--board-height) + 14rem);
+  padding: 5rem 3rem 9rem;
+  border-radius: 2rem;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.68)),
+    linear-gradient(135deg, rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 24px 70px rgba(0, 0, 0, 0.12);
+}
+
+.puzzle-board::before {
+  content: "";
+  position: absolute;
+  left: 3rem;
+  top: 5rem;
+  width: var(--board-width);
+  height: var(--board-height);
+  border: 1px dashed rgba(17, 17, 17, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.puzzle-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform: translate(3rem, 5rem) rotate(var(--piece-rotate, 0deg));
+  filter: drop-shadow(var(--piece-shadow, 0 10px 18px rgba(0, 0, 0, 0.18)));
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.puzzle-piece svg {
+  display: block;
+}
+
+.puzzle-piece.is-dragging {
+  cursor: grabbing;
+  transform: translate(3rem, 5rem) scale(1.015);
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.28));
+}
+
+.puzzle-piece.is-locked {
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+.puzzle-piece.is-static {
+  cursor: default;
+  filter: none;
+}
+
+.recall-layout {
+  width: min(100%, 78rem);
+  margin: clamp(3.5rem, 8vw, 8rem) auto 0;
+  display: grid;
+  grid-template-columns: minmax(11rem, 14rem) minmax(30rem, 40rem);
+  justify-content: center;
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.recall-sidebar {
+  padding-top: 0;
+}
+
+.recall-sidebar__title {
+  display: inline-block;
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-family: var(--nav-font);
+  font-size: 1.25rem;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.recall-sidebar__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 289 / 237;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.recall-selections {
+  margin-top: 1.2rem;
+  min-height: 10rem;
+}
+
+.recall-selections__empty,
+.recall-selections__item {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.recall-selections__item {
+  color: var(--text);
+}
+
+.recall-content {
+  max-width: 40rem;
+}
+
+.recall-intro {
+  margin: 0 0 3rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.recall-questions {
+  display: flex;
+  flex-direction: column;
+}
+
+.recall-next {
+  margin-top: 4.75rem;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+  font-family: var(--nav-font);
+  font-size: 1.125rem;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.recall-next:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.recall-question {
+  padding: 2rem 0 2.2rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.35);
+}
+
+.recall-question:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.recall-question h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.recall-options {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.1rem;
+}
+
+.recall-options--wrap {
+  gap: 0.85rem 0.95rem;
+}
+
+.recall-options--two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(12rem, 1fr));
+  column-gap: 2rem;
+  row-gap: 0.85rem;
+  align-items: start;
+}
+
+.recall-option {
+  display: inline-block;
+  width: fit-content;
+  justify-self: start;
+  padding: 0 0 0.18rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
+  text-align: left;
+}
+
+.recall-option:hover {
+  color: #1d1d1d;
+}
+
+.recall-option.is-selected {
+  color: #000000;
+  border-bottom-color: #000000;
+}
+
+.drag-recall {
+  width: min(100%, 82rem);
+  margin: clamp(3rem, 6vw, 5.75rem) auto 0;
+}
+
+.drag-recall__intro {
+  margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  max-width: 38rem;
+}
+
+.drag-recall__title {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  color: var(--muted);
+  font-family: var(--nav-font);
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.drag-recall__lede {
+  margin: 0;
+  color: #232323;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.drag-recall__board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-bottom: 4rem;
+}
+
+.drag-recall__progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.drag-question {
+  position: relative;
+  padding: 1.4rem 1.4rem 1.6rem;
+  border: 1px solid rgba(70, 60, 94, 0.12);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 18px 46px rgba(76, 66, 100, 0.08);
+}
+
+.drag-question__header {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  padding-right: 4rem;
+}
+
+.drag-question__index {
+  min-width: 2.4rem;
+  color: rgba(49, 45, 57, 0.62);
+  font-family: var(--nav-font);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.drag-question__header h2 {
+  margin: 0;
+  color: #161616;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.drag-question__marker {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  width: 2.2rem;
+  height: 2.8rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.drag-question.is-complete .drag-question__marker {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.drag-question__pin {
+  position: absolute;
+  left: 0.7rem;
+  top: 0;
+  width: 0.82rem;
+  height: 1.5rem;
+  background: linear-gradient(180deg, #b7b7b7 0%, #868686 100%);
+  clip-path: polygon(50% 0%, 100% 26%, 74% 28%, 62% 100%, 38% 100%, 26% 28%, 0% 26%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+}
+
+.drag-question__dot {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #ff948f 0%, #df3131 58%, #9a1010 100%);
+  box-shadow: 0 0 0 4px rgba(223, 49, 49, 0.12);
+}
+
+.drag-question__images {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.drag-dropzone {
+  position: relative;
+  min-height: 11rem;
+  padding: 0;
+  border: 1px solid rgba(84, 71, 107, 0.16);
+  border-radius: 1.15rem;
+  background: #ece8e3;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.drag-dropzone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  opacity: 0.88;
+}
+
+.drag-dropzone.is-over {
+  border-color: rgba(129, 111, 184, 0.7);
+  box-shadow: 0 0 0 3px rgba(173, 157, 225, 0.24);
+  transform: translateY(-2px);
+}
+
+.drag-dropzone.is-filled {
+  border-color: rgba(170, 153, 220, 0.8);
+}
+
+.drag-dropzone .drag-answer {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  width: calc(100% - 1.5rem);
+  min-height: 4.5rem;
+  padding-block: 0.85rem;
+}
+
+.drag-question__answers {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.drag-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(57, 51, 69, 0.2);
+  border-radius: 0.95rem;
+  background: rgba(255, 255, 255, 0.96);
+  color: #25212e;
+  font-family: var(--nav-font);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 10px 24px rgba(66, 55, 82, 0.08);
+  cursor: grab;
+  user-select: none;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.drag-answer::after {
+  content: attr(data-text);
+  display: block;
+  margin-top: 0.3rem;
+  color: rgba(37, 33, 46, 0.72);
+  font-family: var(--body-font);
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.drag-answer.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 18px 30px rgba(66, 55, 82, 0.15);
+}
+
+.drag-answer.is-selected-for-drop {
+  border-color: rgba(121, 102, 176, 0.8);
+  background: rgba(241, 236, 252, 0.96);
+  box-shadow: 0 14px 28px rgba(93, 72, 143, 0.12);
+}
+
+.drag-answer.is-placed {
+  background: #e7def8;
+  border-color: rgba(146, 128, 194, 0.6);
+  color: #43375f;
+}
+
+.drag-answer.is-placed::after {
+  color: rgba(67, 55, 95, 0.82);
+}
+
+.drag-answer:focus-visible,
+.drag-dropzone:focus-visible {
+  outline: 2px solid rgba(104, 86, 162, 0.9);
+  outline-offset: 3px;
+}
+
+.wuhan-figma,
+.mh-figma {
+  width: min(100%, 88rem);
+  margin: 4.5rem auto 0;
+}
+
+.wuhan-figma__intro,
+.mh-figma__intro {
+  text-align: center;
+}
+
+.wuhan-figma__instruction,
+.wuhan-figma__caption,
+.wuhan-figma__source,
+.mh-figma__instruction,
+.mh-figma__caption,
+.mh-figma__source {
+  font-family: var(--nav-font);
+}
+
+.wuhan-figma__instruction,
+.mh-figma__instruction {
+  margin: 2rem 0 2.4rem;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.wuhan-figma__caption,
+.mh-figma__caption {
+  margin: 0;
+  color: #d3d3d3;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.wuhan-figma__caption--mid,
+.mh-figma__caption--mid {
+  margin: 2.15rem 0 1.3rem;
+  text-align: center;
+}
+
+.mh-figma__intro,
+.mh-figma__caption--mid,
+.mh-figma__source {
+  width: 100%;
+  max-width: none;
+}
+
+.mh-figma__instruction,
+.mh-figma__caption,
+.mh-figma__caption--mid,
+.mh-figma__source {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: min(100%, 52rem);
+  text-align: center;
+}
+
+.wuhan-figma__board,
+.mh-figma__board {
+  position: relative;
+  margin-top: 1.2rem;
+  padding-bottom: 6rem;
+}
+
+.wuhan-figma__lines,
+.mh-figma__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.wuhan-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr) 16rem;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.stage-left .memory-photo {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.stage-left .wuhan-answer-cluster {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.stage-right .memory-photo {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.stage-right .wuhan-answer-cluster {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.wuhan-stage--q2,
+.wuhan-stage--q4,
+.wuhan-stage--q6,
+.wuhan-stage--q8 {
+  margin-top: -4rem;
+}
+
+.wuhan-stage--q1 .memory-photo {
+  width: 33.5rem;
+  margin-left: -3.5rem;
+  margin-top: 2.4rem;
+}
+
+.wuhan-stage--q1 .wuhan-answer-cluster {
+  margin-right: -2rem;
+}
+
+.page--wuhan-figma #notredame-board .wuhan-stage--q1 .memory-photo {
+  margin-left: -1.4rem;
+}
+
+.wuhan-stage--q3 .memory-photo {
+  width: 31.5rem;
+  margin-left: -0.8rem;
+}
+
+.wuhan-stage--q4 .memory-photo {
+  width: 36.5rem;
+  margin-left: -1.2rem;
+  margin-top: -1.1rem;
+}
+
+.wuhan-stage--q8 .memory-photo {
+  width: 31rem;
+  margin-left: 0.6rem;
+}
+
+.wuhan-stage--q3,
+.wuhan-stage--q5,
+.wuhan-stage--q7 {
+  margin-top: 0.7rem;
+}
+
+.wuhan-answer-cluster {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.wuhan-answer {
+  width: var(--answer-width, 11rem);
+  min-height: 4.9rem;
+  padding: 0.96rem 0.56rem 0.64rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: #191714;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.16);
+  text-align: left;
+  font-family: var(--nav-font);
+  font-size: 0.8rem;
+  line-height: 1.05;
+  cursor: grab;
+  transform: translateX(var(--answer-shift, 0));
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.wuhan-answer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./images/paper3.png") center / 100% 100% no-repeat;
+}
+
+.wuhan-answer::after {
+  content: attr(data-text);
+  display: block;
+  margin-top: 0.38rem;
+  font-family: var(--body-font);
+  font-size: 0.88rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: rgba(25, 23, 20, 0.9);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.wuhan-answer.is-selected-for-drop {
+  color: #191714;
+  box-shadow:
+    0 0 0 2px rgba(209, 195, 164, 0.38),
+    0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.wuhan-answer.is-selected-for-drop::before {
+  background-image: url("./images/paper3.png");
+}
+
+.wuhan-answer.is-placed {
+  color: #231616;
+  min-height: 5.1rem;
+  padding: 0.92rem 0.5rem 0.56rem;
+  font-size: 0.82rem;
+  line-height: 1.04;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+}
+
+.wuhan-answer.is-placed::before {
+  background-image: url("./images/paper4.png");
+  background-size: 96% 92%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.wuhan-answer.is-selected-for-drop::after,
+.wuhan-answer.is-placed::after {
+  font-size: 0.9rem;
+  line-height: 1.22;
+  font-weight: 500;
+  color: rgba(35, 22, 22, 0.92);
+}
+
+.wuhan-answer.is-dragging {
+  cursor: grabbing;
+}
+
+.wuhan-answer--w1 {
+  --answer-width: 10.1rem;
+}
+
+.wuhan-answer--w2 {
+  --answer-width: 11rem;
+}
+
+.wuhan-answer--w3 {
+  --answer-width: 12rem;
+}
+
+.wuhan-answer--w4 {
+  --answer-width: 12.8rem;
+}
+
+.wuhan-answer--dx1 {
+  --answer-shift: -0.6rem;
+}
+
+.wuhan-answer--dx2 {
+  --answer-shift: 0.95rem;
+}
+
+.wuhan-answer--dx3 {
+  --answer-shift: -0.35rem;
+}
+
+.wuhan-answer--dx4 {
+  --answer-shift: -0.45rem;
+}
+
+.wuhan-answer--dx5 {
+  --answer-shift: 0.8rem;
+}
+
+.wuhan-answer--dx6 {
+  --answer-shift: -0.45rem;
+}
+
+.wuhan-answer--dx7 {
+  --answer-shift: 0.4rem;
+}
+
+.wuhan-answer--dx8 {
+  --answer-shift: -0.9rem;
+}
+
+.wuhan-answer--dx9 {
+  --answer-shift: -0.3rem;
+}
+
+.wuhan-answer--dx10 {
+  --answer-shift: -1.25rem;
+}
+
+.wuhan-answer--dx11 {
+  --answer-shift: 0.6rem;
+}
+
+.wuhan-answer--dx12 {
+  --answer-shift: -0.85rem;
+}
+
+.wuhan-answer--dx13 {
+  --answer-shift: 0.55rem;
+}
+
+.wuhan-answer--dx14 {
+  --answer-shift: -0.5rem;
+}
+
+.wuhan-answer--dx15 {
+  --answer-shift: 0.25rem;
+}
+
+.wuhan-answer--dx16 {
+  --answer-shift: 1rem;
+}
+
+.wuhan-answer--dx17 {
+  --answer-shift: -0.65rem;
+}
+
+.wuhan-answer--dx18 {
+  --answer-shift: -1.1rem;
+}
+
+.wuhan-answer--dx19 {
+  --answer-shift: 0.45rem;
+}
+
+.wuhan-answer--dx20 {
+  --answer-shift: -0.2rem;
+}
+
+.wuhan-answer--dx21 {
+  --answer-shift: -0.8rem;
+}
+
+.wuhan-answer--dx22 {
+  --answer-shift: 0.55rem;
+}
+
+.wuhan-answer--dx23 {
+  --answer-shift: -0.45rem;
+}
+
+.wuhan-answer--dx24 {
+  --answer-shift: 0.95rem;
+}
+
+.wuhan-answer--dx25 {
+  --answer-shift: 0.15rem;
+}
+
+.wuhan-answer--dx26 {
+  --answer-shift: -0.95rem;
+}
+
+.wuhan-answer--dx27 {
+  --answer-shift: 0.75rem;
+}
+
+.wuhan-answer--dx28 {
+  --answer-shift: -0.35rem;
+}
+
+.wuhan-answer--dx29 {
+  --answer-shift: -0.85rem;
+}
+
+.wuhan-answer--dx30 {
+  --answer-shift: 0.7rem;
+}
+
+.wuhan-answer--dx31 {
+  --answer-shift: -0.25rem;
+}
+
+.wuhan-answer--dx32 {
+  --answer-shift: 1rem;
+}
+
+.memory-photo {
+  position: relative;
+  filter: drop-shadow(0 8px 12px rgba(255, 255, 255, 0.08));
+}
+
+.memory-photo--asset {
+  filter: none;
+}
+
+.memory-photo--large {
+  width: 44.5rem;
+}
+
+.memory-photo--medium {
+  width: 36rem;
+}
+
+.memory-photo--small {
+  width: 24rem;
+}
+
+.memory-photo--tilt-a {
+  transform: rotate(0.35deg);
+}
+
+.memory-photo--tilt-b {
+  transform: rotate(4.8deg);
+}
+
+.memory-photo--tilt-c {
+  transform: rotate(5.1deg);
+}
+
+.memory-photo--tilt-d {
+  transform: rotate(-6.4deg);
+}
+
+.memory-photo--straight {
+  transform: rotate(0deg);
+}
+
+.memory-photo__prompt {
+  position: absolute;
+  top: 0;
+  left: 0.8rem;
+  right: 3.8rem;
+  z-index: 2;
+  min-height: 2rem;
+  padding: 0.3rem 0.6rem;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--nav-font);
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.memory-photo__frame {
+  position: relative;
+  padding: 1.95rem 0.75rem 0.65rem;
+  border: 10px solid #ffffff;
+  background: #ffffff;
+  min-height: 13rem;
+}
+
+.memory-photo__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.4 / 1;
+  object-fit: cover;
+  filter: grayscale(100%) blur(2.2px) contrast(1.15) brightness(0.96);
+}
+
+.memory-photo--asset .memory-photo__frame {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: 0;
+}
+
+.memory-photo--asset .memory-photo__asset {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.memory-photo--asset .memory-photo__footer,
+.memory-photo--asset .memory-photo__prompt {
+  display: none;
+}
+
+.memory-photo__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.2rem 0.25rem 0;
+  color: #111111;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.memory-photo__footer::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 1.05rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.55);
+}
+
+.memory-photo__marker {
+  position: absolute;
+  left: 72%;
+  top: 43%;
+  width: 4rem;
+  height: 4rem;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.wuhan-stage.is-complete .memory-photo__marker {
+  opacity: 1;
+}
+
+.memory-photo__pin {
+  position: absolute;
+  left: 0.45rem;
+  top: -0.65rem;
+  width: 3.15rem;
+  height: 3.15rem;
+  background: url("./images/pin.png") center / contain no-repeat;
+  transform: rotate(-18deg);
+}
+
+.memory-photo__dot {
+  position: absolute;
+  left: 0.55rem;
+  top: 2.45rem;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 999px;
+  background: #e74646;
+  box-shadow: 0 0 0 2px rgba(231, 70, 70, 0.18);
+  z-index: 41;
+}
+
+.wuhan-dropzone {
+  cursor: pointer;
+}
+
+.wuhan-dropzone.is-over {
+  box-shadow: 0 0 0 2px rgba(172, 157, 223, 0.9) inset;
+}
+
+.wuhan-dropzone .wuhan-answer {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(15rem, calc(100% - 1.8rem));
+  z-index: 2;
+}
+
+.wuhan-figma__source {
+  display: block;
+  width: fit-content;
+  margin: 4rem auto 0;
+  color: #d9d9d9;
+  font-size: 1.1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.wuhan-figma__source.is-disabled {
+  opacity: 0.52;
+}
+
+.mh-figma__source {
+  display: block;
+  width: max-content;
+  margin: 4rem auto 0;
+  color: #d9d9d9;
+  font-size: 1.1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-align: center;
+  white-space: nowrap;
+  left: auto;
+  transform: none;
+  max-width: none;
+}
+
+.mh-figma__source.is-disabled {
+  opacity: 0.52;
+}
+
+.mh-revealable[hidden] {
+  display: none !important;
+}
+
+.mh-revealable.is-revealed {
+  animation: mhRevealFade 680ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes mhRevealFade {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+    filter: blur(4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.mh-stage--q1 .memory-photo {
+  width: 37.5rem;
+  margin-left: -2.4rem;
+  margin-top: 1rem;
+}
+
+.mh-stage--q1 .wuhan-answer-cluster {
+  margin-right: -1.1rem;
+}
+
+.mh-stage--q2 .memory-photo {
+  width: 39rem;
+  margin-top: 0.65rem;
+}
+
+.mh-stage--q2 .wuhan-answer-cluster {
+  margin-left: 0.5rem;
+}
+
+.mh-stage--q3 .memory-photo {
+  width: 28rem;
+  margin-left: -1.6rem;
+}
+
+.mh-stage--q3 .wuhan-answer-cluster {
+  margin-right: -1rem;
+}
+
+.mh-stage--q4 .memory-photo {
+  width: 42rem;
+  margin-left: 0.2rem;
+}
+
+.mh-stage--q4 .wuhan-answer-cluster {
+  margin-left: 0.2rem;
+}
+
+.mh-stage--q5 .memory-photo {
+  width: 35.5rem;
+  margin-left: -0.8rem;
+}
+
+.mh-stage--q6 .memory-photo {
+  width: 39rem;
+  margin-top: -0.2rem;
+}
+
+.mh-stage--q6 .wuhan-answer-cluster {
+  margin-left: 0.7rem;
+}
+
+.mh-stage--q7 .memory-photo {
+  width: 37rem;
+  margin-left: -1.2rem;
+}
+
+.mh-stage--q8 .memory-photo {
+  width: 34.5rem;
+  margin-top: 1rem;
+}
+
+.mh-stage--q8 .wuhan-answer-cluster {
+  margin-left: 0.45rem;
+}
+
+.page--wuhan-judgement {
+  background: #000000;
+  color: #ffffff;
+}
+
+.page--wuhan-judgement .archive-overlay__scrim {
+  background: rgba(0, 0, 0, 0.76);
+}
+
+.page--wuhan-judgement .archive-overlay__item {
+  color: #ffffff;
+}
+
+.wuhan-judgement {
+  width: min(100%, 82rem);
+  margin: 5rem auto 0;
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.wuhan-judgement__stack {
+  position: relative;
+  min-height: 56rem;
+  padding-top: 8rem;
+}
+
+.wuhan-judgement__photo {
+  position: absolute;
+  left: 0;
+  width: min(100%, 17rem);
+  border: 0.5rem solid #ffffff;
+  background: #ffffff;
+  filter: grayscale(100%) blur(1.5px) contrast(1.04);
+  object-fit: cover;
+  box-shadow: 0 0.7rem 1.4rem rgba(0, 0, 0, 0.34);
+}
+
+.wuhan-judgement__photo--one {
+  top: 0;
+  transform: rotate(-2deg);
+}
+
+.wuhan-judgement__photo--two {
+  top: 9.5rem;
+  transform: rotate(2deg);
+}
+
+.wuhan-judgement__photo--three {
+  top: 21rem;
+  transform: rotate(1.5deg);
+}
+
+.wuhan-judgement__photo--four {
+  top: 33rem;
+  transform: rotate(7deg);
+}
+
+.wuhan-report {
+  background: #d8d8d8;
+  color: #111111;
+  min-height: 54rem;
+  padding: 1rem 1.5rem 1rem;
+  position: relative;
+}
+
+.wuhan-report::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  right: 10rem;
+  border-right: 1px dotted rgba(17, 17, 17, 0.4);
+}
+
+.wuhan-report__head,
+.wuhan-report__section,
+.wuhan-report__foot {
+  position: relative;
+  z-index: 1;
+}
+
+.wuhan-report__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.35);
+}
+
+.wuhan-report__eyebrow,
+.wuhan-report__sub,
+.wuhan-report__code,
+.wuhan-report__source span,
+.wuhan-report__tag,
+.wuhan-report__foot,
+.wuhan-report__reference {
+  font-family: var(--nav-font);
+}
+
+.wuhan-report__eyebrow,
+.wuhan-report__sub,
+.wuhan-report__code span {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.wuhan-report__code {
+  display: grid;
+  justify-items: end;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+.wuhan-report__section {
+  padding: 1rem 0 1.15rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.35);
+}
+
+.wuhan-report__section--sources {
+  padding-top: 1rem;
+}
+
+.wuhan-report__title,
+.wuhan-report__section h2 {
+  margin: 0 0 0.85rem;
+  font-family: var(--nav-font);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.wuhan-report__sources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  max-width: 27rem;
+}
+
+.wuhan-report__source strong {
+  display: inline-block;
+  margin-right: 0.45rem;
+  color: #7b7b7b;
+  font-family: var(--nav-font);
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.wuhan-report__source span {
+  color: #818181;
+  font-size: 0.95rem;
+}
+
+.wuhan-report__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.wuhan-report__tag {
+  position: relative;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgba(17, 17, 17, 0.16);
+  color: #8a8a8a;
+  font-size: 0.92rem;
+}
+
+.wuhan-report__tag.is-active {
+  color: #111111;
+  border-color: rgba(17, 17, 17, 0.34);
+}
+
+.wuhan-report__tag.is-active::after {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: -0.3rem;
+  top: -0.22rem;
+  bottom: -0.22rem;
+  border: 2px solid #d53b30;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.wuhan-report__section p,
+.wuhan-report__foot p {
+  margin: 0;
+  color: #808080;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  max-width: 31rem;
+}
+
+.wuhan-report__multi-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.wuhan-report__multi-copy p::before {
+  content: "• ";
+}
+
+.wuhan-report__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-top: 1rem;
+}
+
+.wuhan-report__foot p {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.wuhan-report__debug {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(17, 17, 17, 0.2);
+}
+
+.wuhan-report__debug p {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.wuhan-report__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  padding-top: 0.1rem;
+}
+
+.wuhan-report__reference {
+  color: #111111;
+  font-size: 0.82rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  white-space: nowrap;
+}
+
+.wuhan-origin {
+  width: min(100%, 86rem);
+  margin: clamp(3.5rem, 7vw, 5.5rem) auto 0;
+}
+
+.wuhan-origin__meta {
+  display: none;
+}
+
+.wuhan-origin__headline {
+  margin-bottom: clamp(2.75rem, 5vw, 4rem);
+  color: #d85959;
+  font-family: var(--nav-font);
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  line-height: 1.15;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  display: flex;
+  align-items: baseline;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.wuhan-origin__headline h1,
+.wuhan-origin__headline p {
+  margin: 0;
+  font: inherit;
+}
+
+.wuhan-origin__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+  align-items: start;
+}
+
+.wuhan-origin__card h2,
+.wuhan-origin__card h3,
+.wuhan-origin__summary,
+.wuhan-origin__keywords li {
+  margin: 0;
+  font-family: var(--nav-font);
+}
+
+.wuhan-origin__image-link {
+  display: block;
+  border: 8px solid #ffffff;
+  overflow: hidden;
+  background: #101010;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.wuhan-origin__image-link:hover,
+.wuhan-origin__image-link:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(255, 255, 255, 0.12);
+}
+
+.wuhan-origin__image-link:focus-visible {
+  outline: 2px solid #d85959;
+  outline-offset: 6px;
+}
+
+.wuhan-origin__image {
+  width: 100%;
+  aspect-ratio: 487 / 333;
+  display: block;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.wuhan-origin__card h2 {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.wuhan-origin__summary {
+  margin-top: 0.75rem;
+  min-height: 3.2rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.wuhan-origin__keywords {
+  margin-top: 1.2rem;
+}
+
+.wuhan-origin__keywords h3 {
+  margin-bottom: 0.85rem;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.wuhan-origin__keywords ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1rem;
+}
+
+.wuhan-origin__keywords li {
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.archive-card--tangshan {
+  --card-width: 16.75rem;
+}
+
+.archive-card--mh370 {
+  --card-width: 12rem;
+}
+
+.archive-card--notredame {
+  --card-width: 12.65rem;
+}
+
+.archive-card--covid {
+  --card-width: 12.3rem;
+}
+
+.archive-card--quake {
+  --card-width: 11.95rem;
+}
+
+.archive-card--fukushima {
+  --card-width: 12.6rem;
+}
+
+.archive-card--tangshan .archive-image {
+  aspect-ratio: 353 / 171;
+}
+
+.archive-card--covid .archive-image {
+  aspect-ratio: 260 / 303;
+}
+
+.archive-image--tangshan {
+  object-position: center;
+}
+
+.archive-image--mh370 {
+  aspect-ratio: 253 / 208;
+  object-position: center;
+}
+
+.archive-image--notredame {
+  aspect-ratio: 267 / 194;
+  object-position: 57% 50%;
+}
+
+.archive-image--covid {
+  object-position: 47% 22%;
+}
+
+.archive-image--quake {
+  aspect-ratio: 252 / 152;
+  object-position: center;
+}
+
+.archive-image--fukushima {
+  aspect-ratio: 266 / 162;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 1rem;
+  }
+
+  .hero {
+    margin-top: 3.5rem;
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    font-size: clamp(1.1rem, 3.4vw, 1.5rem);
+    margin-top: 0;
+    margin-left: 0;
+  }
+
+  .hero-visual {
+    position: relative;
+    inset: auto;
+    min-height: auto;
+    pointer-events: auto;
+  }
+
+  .hero-stage {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  .enter {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
+  .footer-tagline {
+    white-space: normal;
+  }
+
+  .archive-overlay__scrim {
+    top: 8.75rem;
+    height: calc(100% - 8.75rem);
+  }
+
+  .archive-overlay__panel {
+    top: 9.35rem;
+    left: var(--overlay-left);
+  }
+
+  .archive-grid {
+    margin-top: 3.5rem;
+    grid-template-columns: repeat(2, minmax(14rem, 1fr));
+    column-gap: 2rem;
+    row-gap: 3rem;
+    width: min(100%, 38rem);
+  }
+
+  .archive-card--tangshan {
+    grid-column: span 2;
+  }
+
+  .archive-card {
+    width: 100%;
+    max-width: 18rem;
+  }
+
+  .archive-image,
+  .archive-image--mh370,
+  .archive-image--notredame,
+  .archive-image--quake,
+  .archive-image--fukushima {
+    width: 100%;
+  }
+
+  .recall-layout {
+    margin-top: 3.5rem;
+    grid-template-columns: 1fr;
+    row-gap: 2.5rem;
+  }
+
+  .recall-sidebar {
+    max-width: 18rem;
+  }
+
+  .recall-content {
+    max-width: none;
+  }
+
+  .recall-options--two-col {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .drag-question__images,
+  .drag-question__answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drag-dropzone .drag-answer {
+    width: calc(100% - 1rem);
+  }
+
+  .wuhan-figma,
+  .mh-figma,
+  .wuhan-origin {
+    width: min(100%, 64rem);
+  }
+
+  .wuhan-origin__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .wuhan-origin__summary {
+    min-height: 0;
+  }
+
+  .wuhan-judgement {
+    grid-template-columns: 1fr;
+  }
+
+  .wuhan-judgement__stack {
+    min-height: 19rem;
+    padding-top: 0;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+  }
+
+  .wuhan-judgement__photo {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 14rem;
+    flex: 0 0 auto;
+  }
+
+  .wuhan-report::after {
+    display: none;
+  }
+
+  .wuhan-stage {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .stage-left .memory-photo,
+  .stage-left .wuhan-answer-cluster,
+  .stage-right .memory-photo,
+  .stage-right .wuhan-answer-cluster {
+    grid-column: auto;
+    justify-self: center;
+  }
+
+  .wuhan-answer-cluster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-self: center;
+  }
+
+  .memory-photo--large,
+  .memory-photo--medium {
+    width: min(100%, 36rem);
+  }
+
+  .memory-photo--small {
+    width: min(100%, 25rem);
+  }
+
+  .puzzle-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .puzzle-copy {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding-inline: 1rem;
+  }
+
+  .nav-link {
+    font-size: 1.1rem;
+  }
+
+  .hero {
+    margin-top: 2.5rem;
+    margin-bottom: 3rem;
+    row-gap: 1.25rem;
+  }
+
+  .hero-copy {
+    line-height: 1.15;
+  }
+
+  .hero-copy p {
+    margin-bottom: 0.85rem;
+    white-space: normal;
+  }
+
+  .enter {
+    font-size: 1rem;
+    gap: 0.2rem;
+  }
+
+  .footer {
+    font-size: 0.82rem;
+    line-height: 1.25;
+  }
+
+  .archive-overlay__scrim {
+    top: 7.25rem;
+    height: calc(100% - 7.25rem);
+  }
+
+  .archive-overlay__panel {
+    top: 7.85rem;
+    left: var(--overlay-left);
+    width: auto;
+    gap: 1rem;
+  }
+
+  .archive-overlay__item {
+    font-size: 1rem;
+  }
+
+  .archive-grid {
+    margin-top: 2.75rem;
+    grid-template-columns: 1fr;
+    row-gap: 2.25rem;
+  }
+
+  .archive-card--tangshan {
+    grid-column: auto;
+  }
+
+  .archive-meta,
+  .archive-title {
+    font-size: 1rem;
+  }
+
+  .archive-card {
+    max-width: none;
+  }
+
+  .recall-layout {
+    margin-top: 2.75rem;
+    row-gap: 2rem;
+  }
+
+  .recall-sidebar {
+    max-width: 100%;
+  }
+
+  .recall-sidebar__title,
+  .recall-intro,
+  .recall-question h2,
+  .recall-option,
+  .recall-selections__empty,
+  .recall-selections__item,
+  .recall-next {
+    font-size: 1rem;
+  }
+
+  .recall-question {
+    padding: 1.5rem 0 1.75rem;
+  }
+
+  .recall-options {
+    margin-top: 0.9rem;
+    gap: 0.65rem 0.9rem;
+  }
+
+  .recall-selections {
+    min-height: 0;
+  }
+
+  .recall-next {
+    margin-top: 3rem;
+  }
+
+  .drag-recall {
+    margin-top: 2.75rem;
+  }
+
+  .drag-question {
+    padding: 1rem;
+    border-radius: 1.1rem;
+  }
+
+  .drag-question__header {
+    padding-right: 3rem;
+  }
+
+  .drag-question__header h2,
+  .drag-answer,
+  .drag-recall__title,
+  .drag-recall__lede {
+    font-size: 1rem;
+  }
+
+  .drag-answer::after {
+    font-size: 0.8rem;
+  }
+
+  .drag-question__images,
+  .drag-question__answers {
+    grid-template-columns: 1fr;
+  }
+
+  .drag-dropzone {
+    min-height: 12.5rem;
+  }
+
+  .wuhan-figma,
+  .mh-figma,
+  .wuhan-origin {
+    margin-top: 2rem;
+  }
+
+  .wuhan-origin__headline {
+    gap: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .wuhan-origin__card h2,
+  .wuhan-origin__keywords h3 {
+    font-size: 1.2rem;
+  }
+
+  .wuhan-origin__summary,
+  .wuhan-origin__keywords li {
+    font-size: 0.95rem;
+  }
+
+  .wuhan-origin__keywords ul {
+    grid-template-columns: 1fr;
+  }
+
+  .wuhan-judgement {
+    margin-top: 2rem;
+  }
+
+  .wuhan-report {
+    padding-inline: 1rem;
+  }
+
+  .wuhan-report__head,
+  .wuhan-report__foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wuhan-report__actions {
+    align-items: flex-start;
+  }
+
+  .wuhan-report__sources {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .wuhan-report__source strong {
+    font-size: 1.3rem;
+  }
+
+  .wuhan-figma__instruction,
+  .mh-figma__instruction {
+    margin-bottom: 4rem;
+    font-size: 1rem;
+  }
+
+  .wuhan-figma__caption,
+  .wuhan-figma__source,
+  .mh-figma__caption,
+  .mh-figma__source {
+    font-size: 0.95rem;
+  }
+
+  .wuhan-answer-cluster {
+    grid-template-columns: 1fr;
+  }
+
+  .wuhan-answer {
+    width: min(100%, 11.2rem);
+    min-height: 5.6rem;
+    font-size: 0.78rem;
+    transform: none;
+  }
+
+  .wuhan-answer::after {
+    font-size: 0.98rem;
+    line-height: 1.24;
+  }
+
+  .memory-photo--large,
+  .memory-photo--medium,
+  .memory-photo--small {
+    width: 100%;
+    transform: none;
+  }
+
+  .memory-photo__prompt {
+    left: 0.45rem;
+    right: 0.45rem;
+    font-size: 0.76rem;
+  }
+
+  .memory-photo__frame {
+    border-width: 6px;
+    padding: 1.8rem 0.4rem 0.5rem;
+  }
+
+  .memory-photo--asset .memory-photo__frame {
+    border-width: 0;
+    padding: 0;
+  }
+
+  .wuhan-dropzone .wuhan-answer {
+    width: min(13.2rem, calc(100% - 0.8rem));
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  .puzzle-layout {
+    margin-top: 2.5rem;
+    gap: 1.5rem;
+  }
+
+  .puzzle-title {
+    font-size: 1.5rem;
+  }
+
+  .puzzle-copy,
+  .puzzle-reset,
+  .puzzle-kicker {
+    font-size: 0.95rem;
+  }
+
+  .puzzle-board {
+    width: 100%;
+    min-height: calc(var(--board-height) * 0.72 + 8rem);
+    padding: 2rem 1rem 4.5rem;
+    overflow: auto;
+    border-radius: 1.25rem;
+  }
+
+  .puzzle-board::before {
+    left: 1rem;
+    top: 2rem;
+  }
+
+  .puzzle-piece {
+    transform: translate(1rem, 2rem) rotate(var(--piece-rotate, 0deg));
+  }
+
+  .puzzle-piece.is-dragging {
+    transform: translate(1rem, 2rem) scale(1.015);
+  }
+}

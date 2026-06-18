@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>记忆档案 | Memory Archive</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">
+          <span>记忆档案</span>
+          <span>Memory Archive</span>
+        </a>
+        <button class="nav-link nav-link--compact nav-toggle" type="button" aria-expanded="false" aria-controls="archive-menu">
+          <span>存档点</span>
+          <span>Achive</span>
+        </button>
+        <a class="nav-link nav-link--compact" href="#">
+          <span>项目信息</span>
+          <span>Info</span>
+        </a>
+      </header>
+
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="hero-copy">
+          <p id="intro-title">本档案是本档案用于检测你对公共事件的认知来源。</p>
+          <p>时间流逝之后留存在脑海中的，</p>
+          <p>往往不是事件本身。</p>
+          <p>媒体的叙事、反复传播的画面、</p>
+          <p>以及我们自己的补全与想象，</p>
+          <p>共同构成了记忆残骸。</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-stage">
+            <div class="hero-image" aria-hidden="true"></div>
+            <a class="enter" href="./archive.html">
+              <span class="enter-link enter-cn">进入 &gt;</span>
+              <span class="enter-link enter-en">Enter</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>contact us</span>
+        <span class="footer-tagline">时过境迁，我们还能回到事实吗？</span>
+      </footer>
+
+      <div class="archive-overlay" id="archive-menu" hidden>
+        <div class="archive-overlay__scrim" aria-hidden="true"></div>
+        <div class="archive-overlay__panel" role="dialog" aria-label="存档点列表">
+          <button class="archive-overlay__item" type="button">2023日本福岛</button>
+          <button class="archive-overlay__item" type="button" data-target="./tangshan-puzzle.html">2022唐山</button>
+          <button class="archive-overlay__item" type="button" data-target="./wuhan-recall.html">2020武汉</button>
+          <button class="archive-overlay__item" type="button" data-target="./notredame-recall.html">2019巴黎圣母院</button>
+          <button class="archive-overlay__item" type="button" data-target="./mh370-recall.html">2014马航</button>
+          <button class="archive-overlay__item" type="button">2008汶川</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      const toggleButton = document.querySelector(".nav-toggle");
+      const overlay = document.querySelector(".archive-overlay");
+      const scrim = document.querySelector(".archive-overlay__scrim");
+
+      const overlayItems = document.querySelectorAll(".archive-overlay__item[data-target]");
+
+      if (toggleButton && overlay && scrim) {
+        const syncOverlayPosition = () => {
+          const buttonRect = toggleButton.getBoundingClientRect();
+          const pageRect = document.querySelector(".page").getBoundingClientRect();
+          overlay.style.setProperty("--overlay-left", `${buttonRect.left - pageRect.left}px`);
+        };
+
+        const setOverlayState = (open) => {
+          overlay.hidden = !open;
+          toggleButton.setAttribute("aria-expanded", String(open));
+          if (open) {
+            syncOverlayPosition();
+          }
+        };
+
+        toggleButton.addEventListener("click", () => {
+          const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+          setOverlayState(!isOpen);
+        });
+
+        scrim.addEventListener("click", () => setOverlayState(false));
+        window.addEventListener("resize", syncOverlayPosition);
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            setOverlayState(false);
+          }
+        });
+
+        overlayItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            window.location.href = item.dataset.target;
+          });
+        });
+
+        syncOverlayPosition();
+      }
+    </script>
+  </body>
+</html>

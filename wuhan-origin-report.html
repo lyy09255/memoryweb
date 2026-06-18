@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2020武汉原报道整理 | Memory Archive</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page page--wuhan-origin">
+      <header class="topbar" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">
+          <span>记忆档案</span>
+          <span>Memory Archive</span>
+        </a>
+        <button class="nav-link nav-link--compact nav-toggle" type="button" aria-expanded="false" aria-controls="archive-menu">
+          <span>存档点</span>
+          <span>Achive</span>
+        </button>
+        <a class="nav-link nav-link--compact" href="#">
+          <span>项目信息</span>
+          <span>Info</span>
+        </a>
+      </header>
+
+      <section class="wuhan-origin" aria-labelledby="wuhan-origin-title">
+        <div class="wuhan-origin__meta">
+          <div class="wuhan-origin__brand">
+            <p>记忆档案</p>
+            <p>Memory Archive</p>
+          </div>
+          <div class="wuhan-origin__brand">
+            <p>存档点</p>
+            <p>Achive</p>
+          </div>
+          <div class="wuhan-origin__brand">
+            <p>项目信息</p>
+            <p>Info</p>
+          </div>
+        </div>
+
+        <div class="wuhan-origin__headline">
+          <h1 id="wuhan-origin-title">2020武汉</h1>
+          <p>点击图片查看原报道</p>
+        </div>
+
+        <div class="wuhan-origin__grid">
+          <article class="wuhan-origin__card">
+            <a
+              class="wuhan-origin__image-link"
+              href="https://www.xinhuanet.com/politics/2020-01/23/c_1125495557.htm?"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="打开新华网原报道"
+            >
+              <img
+                class="wuhan-origin__image"
+                src="https://www.figma.com/api/mcp/asset/de1697c5-f737-4e6e-9281-3b22fbefaa9b"
+                alt="新华网关于武汉疫情防控通告的报道截图"
+              />
+            </a>
+            <h2>新华网</h2>
+            <p class="wuhan-origin__summary">武汉市新型冠状病毒感染的肺炎疫情防控指挥部通告（第1号）</p>
+            <div class="wuhan-origin__keywords">
+              <h3>关键词</h3>
+              <ul>
+                <li>疫情防控</li>
+                <li>医疗支援</li>
+                <li>火神山医院</li>
+                <li>社区防疫</li>
+                <li>物资保障</li>
+                <li>全国动员</li>
+                <li>复工复产</li>
+                <li>抗疫成果</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="wuhan-origin__card">
+            <a
+              class="wuhan-origin__image-link"
+              href="https://www.bbc.com/news/world-asia-china-51215348?"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="打开 BBC 原报道"
+            >
+              <img
+                class="wuhan-origin__image"
+                src="https://www.figma.com/api/mcp/asset/fff10b60-2e19-43f7-bf68-5e1390851052"
+                alt="BBC 关于武汉公共交通停运的报道截图"
+              />
+            </a>
+            <h2>BBC NEWS</h2>
+            <p class="wuhan-origin__summary">Coronavirus: Wuhan shuts public transport over outbreak</p>
+            <div class="wuhan-origin__keywords">
+              <h3>关键词</h3>
+              <ul>
+                <li>封城</li>
+                <li>病毒传播</li>
+                <li>病例增长</li>
+                <li>信息发布</li>
+                <li>预警</li>
+                <li>隔离措施</li>
+                <li>医疗压力</li>
+                <li>未知风险</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="wuhan-origin__card">
+            <a
+              class="wuhan-origin__image-link"
+              href="https://www.nytimes.com/interactive/2020/02/07/world/asia/wuhan-china-life.html?searchResultPosition=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="打开纽约时报原报道"
+            >
+              <img
+                class="wuhan-origin__image"
+                src="https://www.figma.com/api/mcp/asset/20fc15c7-af75-4deb-8713-9c71c193170d"
+                alt="纽约时报关于武汉疫情生活状态的报道截图"
+              />
+            </a>
+            <h2>纽约时报</h2>
+            <p class="wuhan-origin__summary">How to Survive in an Outbreak</p>
+            <div class="wuhan-origin__keywords">
+              <h3>关键词</h3>
+              <ul>
+                <li>公共治理</li>
+                <li>信息透明</li>
+                <li>社会运行</li>
+                <li>个人自由</li>
+                <li>制度响应</li>
+                <li>全球化风险</li>
+                <li>公共卫生体系</li>
+                <li>长期影响</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="archive-overlay" id="archive-menu" hidden>
+        <div class="archive-overlay__scrim" aria-hidden="true"></div>
+        <div class="archive-overlay__panel" role="dialog" aria-label="存档点列表">
+          <button class="archive-overlay__item" type="button">2023日本福岛</button>
+          <button class="archive-overlay__item" type="button" data-target="./tangshan-puzzle.html">2022唐山</button>
+          <button class="archive-overlay__item archive-overlay__item--active" type="button" data-target="./wuhan-recall.html">2020武汉</button>
+          <button class="archive-overlay__item" type="button" data-target="./notredame-recall.html">2019巴黎圣母院</button>
+          <button class="archive-overlay__item" type="button" data-target="./mh370-recall.html">2014马航</button>
+          <button class="archive-overlay__item" type="button">2008汶川</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const toggleButton = document.querySelector(".nav-toggle");
+      const overlay = document.querySelector(".archive-overlay");
+      const scrim = document.querySelector(".archive-overlay__scrim");
+      const overlayItems = document.querySelectorAll(".archive-overlay__item[data-target]");
+
+      if (toggleButton && overlay && scrim) {
+        const syncOverlayPosition = () => {
+          const buttonRect = toggleButton.getBoundingClientRect();
+          const pageRect = document.querySelector(".page").getBoundingClientRect();
+          overlay.style.setProperty("--overlay-left", `${buttonRect.left - pageRect.left}px`);
+        };
+
+        const setOverlayState = (open) => {
+          overlay.hidden = !open;
+          toggleButton.setAttribute("aria-expanded", String(open));
+          if (open) {
+            syncOverlayPosition();
+          }
+        };
+
+        toggleButton.addEventListener("click", () => {
+          const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+          setOverlayState(!isOpen);
+        });
+
+        scrim.addEventListener("click", () => setOverlayState(false));
+        window.addEventListener("resize", syncOverlayPosition);
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            setOverlayState(false);
+          }
+        });
+
+        overlayItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            window.location.href = item.dataset.target;
+          });
+        });
+
+        syncOverlayPosition();
+      }
+    </script>
+  </body>
+</html>

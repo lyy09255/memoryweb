@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2019巴黎圣母院判定结果 | Memory Archive</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page page--wuhan-judgement">
+      <header class="topbar" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">
+          <span>记忆档案</span>
+          <span>Memory Archive</span>
+        </a>
+        <button class="nav-link nav-link--compact nav-toggle" type="button" aria-expanded="false" aria-controls="archive-menu">
+          <span>存档点</span>
+          <span>Achive</span>
+        </button>
+        <a class="nav-link nav-link--compact" href="#">
+          <span>项目信息</span>
+          <span>Info</span>
+        </a>
+      </header>
+
+      <section class="wuhan-judgement" aria-labelledby="notredame-judgement-title">
+        <div class="wuhan-judgement__stack" aria-hidden="true">
+          <img class="wuhan-judgement__photo wuhan-judgement__photo--one" src="./images/bl_Q1.png" alt="" />
+          <img class="wuhan-judgement__photo wuhan-judgement__photo--two" src="./images/bl_Q3.png" alt="" />
+          <img class="wuhan-judgement__photo wuhan-judgement__photo--three" src="./images/bl_Q6.png" alt="" />
+          <img class="wuhan-judgement__photo wuhan-judgement__photo--four" src="./images/bl_Q8.png" alt="" />
+        </div>
+
+        <article class="wuhan-report">
+          <div class="wuhan-report__head">
+            <div>
+              <p class="wuhan-report__eyebrow">记忆残骸来源报告</p>
+              <p class="wuhan-report__sub">Memory Fragment Origin Report</p>
+            </div>
+            <div class="wuhan-report__code">
+              <span>档案编号</span>
+              <span>ND-2019-0415</span>
+            </div>
+          </div>
+
+          <div class="wuhan-report__section wuhan-report__section--sources">
+            <h1 class="wuhan-report__title" id="notredame-judgement-title">残骸构成</h1>
+            <div class="wuhan-report__sources">
+              <div class="wuhan-report__source">
+                <strong id="pct-xinhua">0%</strong>
+                <span>来自 新华社</span>
+              </div>
+              <div class="wuhan-report__source">
+                <strong id="pct-bbc">0%</strong>
+                <span>来自 BBC</span>
+              </div>
+              <div class="wuhan-report__source">
+                <strong id="pct-nyt">0%</strong>
+                <span>来自 The Guardian</span>
+              </div>
+              <div class="wuhan-report__source">
+                <strong id="pct-memory">0%</strong>
+                <span>来自 记忆补完</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wuhan-report__section">
+            <h2>记忆类型</h2>
+            <div class="wuhan-report__tags">
+              <span class="wuhan-report__tag" data-memory-tag="a1">制度型记忆</span>
+              <span class="wuhan-report__tag" data-memory-tag="a2">视觉型记忆</span>
+              <span class="wuhan-report__tag" data-memory-tag="a3">共情型记忆</span>
+              <span class="wuhan-report__tag" data-memory-tag="a4">重构型记忆</span>
+            </div>
+          </div>
+
+          <div class="wuhan-report__section">
+            <h2>记忆特征</h2>
+            <div id="memory-trait" class="wuhan-report__multi-copy">
+              你的记忆更容易保留火灾中的公共行动、标志性画面与修复进程。你会记住消防救援、塔尖倒塌、重建承诺这些被广泛传播的节点。
+            </div>
+          </div>
+
+          <div class="wuhan-report__section">
+            <h2>可能遗忘</h2>
+            <div id="memory-blindspot" class="wuhan-report__multi-copy">
+              施工细节、调查过程中的不确定信息，以及不同媒体版本之间的差异，容易被压缩成一个更完整、更好理解的故事。
+            </div>
+          </div>
+
+          <div class="wuhan-report__foot">
+            <div>
+              <p>*档案备注</p>
+              <p>人的记忆并非录像，而是一种持续重构的过程。</p>
+              <p>以上结果并不代表事实判断的正确与否，只是反映你的记忆更容易受到哪些叙事方式的影响。</p>
+              <div class="wuhan-report__debug" id="notredame-debug" hidden></div>
+            </div>
+            <div class="wuhan-report__actions">
+              <a class="wuhan-report__reference" href="./notredame-recall.html">返回重新判定 ➡</a>
+              <a class="wuhan-report__reference" href="./notredame-origin-report.html">点击查看原报道整理 ➡</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="archive-overlay" id="archive-menu" hidden>
+        <div class="archive-overlay__scrim" aria-hidden="true"></div>
+        <div class="archive-overlay__panel" role="dialog" aria-label="存档点列表">
+          <button class="archive-overlay__item" type="button">2023日本福岛</button>
+          <button class="archive-overlay__item" type="button" data-target="./tangshan-puzzle.html">2022唐山</button>
+          <button class="archive-overlay__item" type="button" data-target="./wuhan-recall.html">2020武汉</button>
+          <button class="archive-overlay__item archive-overlay__item--active" type="button" data-target="./notredame-recall.html">2019巴黎圣母院</button>
+          <button class="archive-overlay__item" type="button" data-target="./mh370-recall.html">2014马航</button>
+          <button class="archive-overlay__item" type="button">2008汶川</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const toggleButton = document.querySelector(".nav-toggle");
+      const overlay = document.querySelector(".archive-overlay");
+      const scrim = document.querySelector(".archive-overlay__scrim");
+      const overlayItems = document.querySelectorAll(".archive-overlay__item[data-target]");
+      const RESULT_STORAGE_KEY = "memoryArchive.notredameResult";
+      const resultMap = {
+        a1: {
+          type: "制度型记忆",
+          trait: "你的记忆更倾向于保留公共行动、修复工程与最终结果。你会记住巴黎圣母院如何被保护下来、法国政府与国际社会如何推动重建，以及这座建筑最终重新开放的重要节点。相比火灾发生时的震撼画面，你更关注事件最终如何被解决。",
+          blindspot: "普通人的情绪体验、火灾现场的视觉冲击以及围绕文化象征产生的复杂讨论。你容易将事件理解为一次成功的文化遗产保护行动，而忽略事件本身带来的社会情绪与文化震动。"
+        },
+        a2: {
+          type: "视觉型记忆",
+          trait: "你的记忆更多来自事件留下的视觉印象。你会记得塔尖倒塌的瞬间、浓烟笼罩巴黎天际线的画面，以及全球媒体持续直播的火灾现场。相比后续调查与修复过程，你更容易记住那些被反复传播的经典影像。",
+          blindspot: "火灾后的修复工程、文化讨论以及长期社会影响。随着时间推移，事件可能被浓缩为几个极具冲击力的画面，而失去完整的历史脉络。"
+        },
+        a3: {
+          type: "共情型记忆",
+          trait: "你的记忆更多围绕失落、惋惜与文化情感展开。你会记得人们聚集在塞纳河畔注视火光的身影、全球公众的悲伤反应，以及巴黎圣母院作为历史与文明象征所承载的意义。相比火灾本身，你更容易记住人们如何感受这场事件。",
+          blindspot: "具体起火原因、技术调查过程以及修复工程中的制度性讨论。由于注意力更多集中在情感体验上，你可能会弱化事件本身的事实细节，而更关注它所带来的文化与心理影响。"
+        },
+        a4: {
+          type: "重构型记忆",
+          trait: "你的记忆更多来自后续接触的信息、社交媒体传播以及个人情绪体验。随着时间推移，你会主动填补遗失的细节，使事件形成一个完整且连贯的故事。你记得的巴黎圣母院大火，未必完全来自2019年的报道，而更像是这些年逐渐形成的一种理解。",
+          blindspot: "部分具体事实、时间顺序与事件背景可能被重新组织。记忆中的巴黎圣母院大火更接近“你所理解的过去”，而不一定是事件最初发生时的样貌。"
+        }
+      };
+
+      if (toggleButton && overlay && scrim) {
+        const syncOverlayPosition = () => {
+          const buttonRect = toggleButton.getBoundingClientRect();
+          const pageRect = document.querySelector(".page").getBoundingClientRect();
+          overlay.style.setProperty("--overlay-left", `${buttonRect.left - pageRect.left}px`);
+        };
+
+        const setOverlayState = (open) => {
+          overlay.hidden = !open;
+          toggleButton.setAttribute("aria-expanded", String(open));
+          if (open) {
+            syncOverlayPosition();
+          }
+        };
+
+        toggleButton.addEventListener("click", () => {
+          const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+          setOverlayState(!isOpen);
+        });
+
+        scrim.addEventListener("click", () => setOverlayState(false));
+        window.addEventListener("resize", syncOverlayPosition);
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            setOverlayState(false);
+          }
+        });
+
+        overlayItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            window.location.href = item.dataset.target;
+          });
+        });
+
+        syncOverlayPosition();
+      }
+
+      const stored = localStorage.getItem(RESULT_STORAGE_KEY);
+      let parsedResult = null;
+
+      try {
+        parsedResult = stored ? JSON.parse(stored) : null;
+      } catch (error) {
+        parsedResult = null;
+      }
+
+      if (!parsedResult || parsedResult.completedQuestions !== parsedResult.totalQuestions) {
+        window.location.href = "./notredame-recall.html";
+      } else {
+        document.querySelector("#pct-xinhua").textContent = `${parsedResult.percentages.a1}%`;
+        document.querySelector("#pct-bbc").textContent = `${parsedResult.percentages.a2}%`;
+        document.querySelector("#pct-nyt").textContent = `${parsedResult.percentages.a3}%`;
+        document.querySelector("#pct-memory").textContent = `${parsedResult.percentages.a4}%`;
+
+        const dominantOptions = Array.isArray(parsedResult.dominantOptions) && parsedResult.dominantOptions.length
+          ? parsedResult.dominantOptions
+          : ["a1"];
+        const dominantEntries = dominantOptions
+          .map((option) => resultMap[option])
+          .filter(Boolean);
+        const debugPanel = document.querySelector("#notredame-debug");
+
+        const traitContainer = document.querySelector("#memory-trait");
+        const blindspotContainer = document.querySelector("#memory-blindspot");
+
+        traitContainer.innerHTML = "";
+        blindspotContainer.innerHTML = "";
+
+        dominantEntries.forEach((entry) => {
+          const traitParagraph = document.createElement("p");
+          traitParagraph.textContent = entry.trait;
+          traitContainer.appendChild(traitParagraph);
+
+          const blindspotParagraph = document.createElement("p");
+          blindspotParagraph.textContent = entry.blindspot;
+          blindspotContainer.appendChild(blindspotParagraph);
+        });
+
+        document.querySelectorAll(".wuhan-report__tag").forEach((tag) => {
+          tag.classList.toggle("is-active", dominantOptions.includes(tag.dataset.memoryTag));
+        });
+
+        if (debugPanel && parsedResult.counts && parsedResult.percentages) {
+          debugPanel.hidden = false;
+          debugPanel.innerHTML = [
+            `调试核对：A1=新华社/制度型记忆 ${parsedResult.counts.a1}题 (${parsedResult.percentages.a1}%)`,
+            `A2=BBC/视觉型记忆 ${parsedResult.counts.a2}题 (${parsedResult.percentages.a2}%)`,
+            `A3=The Guardian/共情型记忆 ${parsedResult.counts.a3}题 (${parsedResult.percentages.a3}%)`,
+            `A4=记忆补完/重构型记忆 ${parsedResult.counts.a4}题 (${parsedResult.percentages.a4}%)`
+          ]
+            .map((line) => `<p>${line}</p>`)
+            .join("");
+        }
+      }
+    </script>
+  </body>
+</html>

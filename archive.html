@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>存档点 | Memory Archive</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page page--archive">
+      <header class="topbar" aria-label="Main navigation">
+        <a class="nav-link" href="./index.html">
+          <span>记忆档案</span>
+          <span>Memory Archive</span>
+        </a>
+        <button class="nav-link nav-link--compact nav-toggle" type="button" aria-expanded="false" aria-controls="archive-menu">
+          <span>存档点</span>
+          <span>Achive</span>
+        </button>
+        <a class="nav-link nav-link--compact" href="#">
+          <span>项目信息</span>
+          <span>Info</span>
+        </a>
+      </header>
+
+      <section class="archive-grid" aria-label="事件选择">
+        <article class="archive-card archive-card--covid">
+          <div class="archive-meta">
+            <p>01</p>
+            <p>2020存档</p>
+          </div>
+          <a class="archive-title" href="./wuhan-recall.html">新冠疫情 &gt;</a>
+          <a class="archive-image-link" href="./wuhan-recall.html" aria-label="进入 2020 武汉记忆召回页">
+            <img class="archive-image archive-image--covid" src="./images/covid.jpg" alt="新冠疫情" loading="lazy" decoding="async" />
+          </a>
+        </article>
+
+        <article class="archive-card archive-card--mh370">
+          <div class="archive-meta">
+            <p>02</p>
+            <p>2014存档</p>
+          </div>
+          <a class="archive-title" href="./mh370-recall.html">MH370失联 &gt;</a>
+          <a class="archive-image-link" href="./mh370-recall.html" aria-label="进入 MH370 记忆召回页">
+            <img class="archive-image archive-image--mh370" src="./images/mh370.jpg" alt="MH370失联" loading="lazy" decoding="async" />
+          </a>
+        </article>
+
+        <article class="archive-card archive-card--notredame">
+          <div class="archive-meta">
+            <p>03</p>
+            <p>2019存档</p>
+          </div>
+          <a class="archive-title" href="./notredame-recall.html">巴黎圣母院火灾 &gt;</a>
+          <a class="archive-image-link" href="./notredame-recall.html" aria-label="进入 2019 巴黎圣母院记忆召回页">
+            <img class="archive-image archive-image--notredame" src="./images/notredame.jpg" alt="巴黎圣母院火灾" loading="lazy" decoding="async" />
+          </a>
+        </article>
+
+        <article class="archive-card archive-card--tangshan">
+          <div class="archive-meta">
+            <p>04</p>
+            <p>2022存档</p>
+          </div>
+          <a class="archive-title" href="./tangshan-puzzle.html">唐山打人事件 &gt;</a>
+          <a class="archive-image-link" href="./tangshan-puzzle.html" aria-label="进入唐山打人事件拼图页">
+            <img class="archive-image archive-image--tangshan" src="./images/tangshan.jpg" alt="唐山打人事件" loading="lazy" decoding="async" />
+          </a>
+        </article>
+
+        <article class="archive-card archive-card--quake">
+          <div class="archive-meta">
+            <p>05</p>
+            <p>2008存档</p>
+          </div>
+          <a class="archive-title" href="#">汶川大地震 &gt;</a>
+          <img class="archive-image archive-image--quake" src="./images/quake.jpg" alt="汶川大地震" loading="lazy" decoding="async" />
+        </article>
+
+        <article class="archive-card archive-card--fukushima">
+          <div class="archive-meta">
+            <p>06</p>
+            <p>2023存档</p>
+          </div>
+          <a class="archive-title" href="#">日本福岛核废水排海 &gt;</a>
+          <img class="archive-image archive-image--fukushima" src="./images/fukushima.jpg" alt="日本福岛核废水排海" loading="lazy" decoding="async" />
+        </article>
+      </section>
+
+      <div class="archive-overlay" id="archive-menu" hidden>
+        <div class="archive-overlay__scrim" aria-hidden="true"></div>
+        <div class="archive-overlay__panel" role="dialog" aria-label="存档点列表">
+          <button class="archive-overlay__item" type="button">2023日本福岛</button>
+          <button class="archive-overlay__item" type="button" data-target="./tangshan-puzzle.html">2022唐山</button>
+          <button class="archive-overlay__item" type="button" data-target="./wuhan-recall.html">2020武汉</button>
+          <button class="archive-overlay__item" type="button" data-target="./notredame-recall.html">2019巴黎圣母院</button>
+          <button class="archive-overlay__item" type="button" data-target="./mh370-recall.html">2014马航</button>
+          <button class="archive-overlay__item" type="button">2008汶川</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      const toggleButton = document.querySelector(".nav-toggle");
+      const overlay = document.querySelector(".archive-overlay");
+      const scrim = document.querySelector(".archive-overlay__scrim");
+
+      const overlayItems = document.querySelectorAll(".archive-overlay__item[data-target]");
+
+      if (toggleButton && overlay && scrim) {
+        const syncOverlayPosition = () => {
+          const buttonRect = toggleButton.getBoundingClientRect();
+          const pageRect = document.querySelector(".page").getBoundingClientRect();
+          overlay.style.setProperty("--overlay-left", `${buttonRect.left - pageRect.left}px`);
+        };
+
+        const setOverlayState = (open) => {
+          overlay.hidden = !open;
+          toggleButton.setAttribute("aria-expanded", String(open));
+          if (open) {
+            syncOverlayPosition();
+          }
+        };
+
+        toggleButton.addEventListener("click", () => {
+          const isOpen = toggleButton.getAttribute("aria-expanded") === "true";
+          setOverlayState(!isOpen);
+        });
+
+        scrim.addEventListener("click", () => setOverlayState(false));
+        window.addEventListener("resize", syncOverlayPosition);
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            setOverlayState(false);
+          }
+        });
+
+        overlayItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            window.location.href = item.dataset.target;
+          });
+        });
+
+        syncOverlayPosition();
+      }
+    </script>
+  </body>
+</html>
